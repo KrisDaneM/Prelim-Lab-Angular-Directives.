@@ -1,0 +1,58 @@
+<div class="page-header">
+  <h1>Angular Data Binding Demo</h1>
+</div>
+
+<div class="container">
+
+  <!-- Interpolation Card -->
+  <section class="card">
+    <div class="card-header">
+      <i class="fas fa-user"></i>
+      <h2>Interpolation</h2>
+    </div>
+    <p class="info-text">Student Name:</p>
+    <h1 class="student-name">{{ studentName }}</h1>
+  </section>
+
+  <!-- Property Binding Card -->
+  <section class="card side-by-side">
+    <div class="left">
+      <div class="card-header">
+        <i class="fas fa-image"></i>
+        <h2>Property Binding</h2>
+      </div>
+      <p class="info-text">Profile Image:</p>
+      <img [src]="imageUrl" alt="Student Image" />
+    </div>
+    <div class="right">
+      <p class="info-text">Action:</p>
+      <button [disabled]="isDisabled">Submit</button>
+    </div>
+  </section>
+
+  <!-- Class Binding Card -->
+  <section class="card">
+    <div class="card-header">
+      <i class="fas fa-check-circle"></i>
+      <h2>Class Binding</h2>
+    </div>
+    <p [class.passing]="isPassing" [class.failing]="!isPassing" class="result">
+      Student Result: {{ isPassing ? 'Passed' : 'Failed' }}
+    </p>
+  </section>
+
+  <!-- Style Binding Card -->
+  <section class="card">
+    <div class="card-header">
+      <i class="fas fa-paint-brush"></i>
+      <h2>Style Binding</h2>
+    </div>
+    <div
+      [style.background]="boxColor"
+      [style.width]="boxSize"
+      [style.height]="boxSize"
+      class="box">
+    </div>
+  </section>
+
+</div>

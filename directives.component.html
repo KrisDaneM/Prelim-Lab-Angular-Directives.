@@ -1,0 +1,129 @@
+<!-- Static Note -->
+<table>
+  <tr>
+    <td>
+      @if (isStaticNoteVisible === true) {
+        <h2>This is a static note with true value!</h2>
+      } @else {
+        <h2>This static note has false value.</h2>
+      }
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Note Visibility -->
+<table>
+  <tr>
+    <td>
+      @if (isNoteVisible === true) {
+        <p>This is a note!</p>
+      }
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Buttons + Toggle Paragraph -->
+<table>
+  <tr>
+    <td>
+      <button (click)="showNote()">Show Note</button>
+      <button (click)="hideNote()">Hide Note</button>
+
+      <button (click)="toggleNote()">
+        {{ isParagraphVisible ? 'Hide' : 'Show' }}
+      </button>
+
+      @if (isParagraphVisible) {
+        <p>This is the paragraph content.</p>
+      }
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Fixed month display -->
+<table>
+  <tr>
+    <td>
+      @if (monthName === 'jan') {
+        <p>January</p>
+      } @else if (monthName === 'feb') {
+        <p>February</p>
+      } @else if (monthName === 'mar') {
+        <p>March</p>
+      } @else {
+        <p>Invalid month</p>
+      }
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Dynamic month display -->
+<table>
+  <tr>
+    <td>
+      @if (monthNameDynamic === 'jan') {
+        <p>January</p>
+      } @else if (monthNameDynamic === 'feb') {
+        <p>February</p>
+      } @else if (monthNameDynamic === 'mar') {
+        <p>March</p>
+      } @else if (monthNameDynamic === '') {
+        <p>Please enter a month abbreviation.</p>
+      } @else {
+        <p>Wrong input</p>
+      }
+
+      <input type="text" [(ngModel)]="monthNameDynamic">
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Months array listing -->
+<table>
+  <tr>
+    <td>
+      @for (m of months; track $index) {
+        <p>{{ m }}</p>
+      }
+    </td>
+  </tr>
+</table>
+
+<br>
+
+<!-- Students table -->
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Student Name</th>
+      <th>Course</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (student of students; track $index) {
+      <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+        <td>
+          @if (student.isActive === true) {
+            <p>Active</p>
+          } @else {
+            <p>Inactive</p>
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
